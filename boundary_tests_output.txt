@@ -1,0 +1,5 @@
+PASS: single example
+PASS: duplicate rows
+PASS: zero and negative feature values
+PASS: empty training input rejected with ValueError
+PASS: all boundary checks

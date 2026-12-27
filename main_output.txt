@@ -1,0 +1,60 @@
+DATA / SPLIT
+Dataset: Wine; samples=178; features=13; classes=[np.str_('class_0'), np.str_('class_1'), np.str_('class_2')]
+Split sizes: train=106, development=36, test=36
+Stratification: enabled for both split operations; random_state=42
+
+DEPTH COMPARISON (training folds)
+depth=1: mean_train_macro_f1=0.544, mean_validation_macro_f1=0.503
+depth=3: mean_train_macro_f1=0.995, mean_validation_macro_f1=0.942
+depth=5: mean_train_macro_f1=1.000, mean_validation_macro_f1=0.971
+
+SHALLOW VS UNRESTRICTED TREE
+shallow (max_depth=1): train_macro_f1=0.516, dev_macro_f1=0.510
+unrestricted (max_depth=None): train_macro_f1=1.000, dev_macro_f1=0.974
+
+GRID SEARCH (training folds only)
+Candidate results (mean CV macro F1):
+{'tree__max_depth': 1, 'tree__min_samples_leaf': 1}: 0.503
+{'tree__max_depth': 1, 'tree__min_samples_leaf': 2}: 0.503
+{'tree__max_depth': 1, 'tree__min_samples_leaf': 4}: 0.503
+{'tree__max_depth': 3, 'tree__min_samples_leaf': 1}: 0.942
+{'tree__max_depth': 3, 'tree__min_samples_leaf': 2}: 0.931
+{'tree__max_depth': 3, 'tree__min_samples_leaf': 4}: 0.890
+{'tree__max_depth': 5, 'tree__min_samples_leaf': 1}: 0.971
+{'tree__max_depth': 5, 'tree__min_samples_leaf': 2}: 0.931
+{'tree__max_depth': 5, 'tree__min_samples_leaf': 4}: 0.890
+{'tree__max_depth': None, 'tree__min_samples_leaf': 1}: 0.971
+{'tree__max_depth': None, 'tree__min_samples_leaf': 2}: 0.931
+{'tree__max_depth': None, 'tree__min_samples_leaf': 4}: 0.890
+Selected configuration: {'tree__max_depth': 5, 'tree__min_samples_leaf': 1}
+Best training-fold macro F1: 0.971
+Selected model development macro F1: 0.974
+
+FINAL HELD-OUT TEST RESULTS
+Confusion matrix (rows=true class, columns=predicted class):
+[[12  0  0]
+ [ 1 14  0]
+ [ 0  0  9]]
+Per-class scores:
+              precision    recall  f1-score   support
+
+     class_0      0.923     1.000     0.960        12
+     class_1      1.000     0.933     0.966        15
+     class_2      1.000     1.000     1.000         9
+
+    accuracy                          0.972        36
+   macro avg      0.974     0.978     0.975        36
+weighted avg      0.974     0.972     0.972        36
+
+Final test macro F1: 0.975
+
+ONE CLASS ERROR
+1 test example(s) from actual class 'class_1' were predicted as 'class_0'. This is an observed class confusion, not a claim about its cause.
+
+SEPARATE REGRESSION METRICS (small numeric example from walkthrough)
+Actual: [12.0, 18.0, 24.0, 30.0]
+Predicted: [10.0, 20.0, 22.0, 34.0]
+MAE: 2.500
+MSE: 7.000
+RMSE: 2.646
+R2: 0.8444
